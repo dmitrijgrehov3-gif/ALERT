@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ALERT Fashion - Просмотр</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+        }
+        iframe {
+            width: 100%;
+            height: 80vh;
+            border: 3px solid #ffcd3c;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        button {
+            background: #ffcd3c;
+            color: #1a1a1a;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>🛍️ ALERT Fashion</h1>
+    <p>Ваш магазин одежды</p>
+    
+    <iframe src="index.html" id="siteFrame"></iframe>
+    
+    <div>
+        <button onclick="refreshSite()">🔄 Обновить сайт</button>
+        <button onclick="openNewTab()">🔗 Открыть в новой вкладке</button>
+    </div>
+    
+    <script>
+        function refreshSite() {
+            document.getElementById('siteFrame').src = 'index.html';
+        }
+        
+        function openNewTab() {
+            window.open('index.html', '_blank');
+        }
+    </script>
+</body>
+</html>

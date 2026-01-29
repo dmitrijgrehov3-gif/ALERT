@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Запуск ALERT Fashion</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Arial', sans-serif; 
+            background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+            color: white; 
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+        }
+        .container {
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255, 205, 60, 0.3);
+        }
+        h1 {
+            color: #ffcd3c;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+        }
+        h2 {
+            color: #ffcd3c;
+            margin: 30px 0 15px;
+            font-size: 1.8em;
+        }
+        p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: #e0e0e0;
+        }
+        .btn {
+            display: inline-block;
+            background: #ffcd3c;
+            color: #1a1a1a;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin: 10px;
+            transition: all 0.3s;
+            border: 2px solid #ffcd3c;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: transparent;
+            color: #ffcd3c;
+            transform: translateY(-3px);
+        }
+        .steps {
+            text-align: left;
+            background: rgba(0,0,0,0.3);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .steps li {
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        .success {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        .warning {
+            color: #ff9800;
+            font-weight: bold;
+        }
+        .danger {
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 ALERT Fashion - Запуск магазина</h1>
+        
+        <p>Для правильной работы сайта нужно запустить его через локальный сервер</p>
+        
+        <h2>📁 Ваши файлы в папке:</h2>
+        <div class="steps">
+            <p>✅ <strong>index.html</strong> - главная страница</p>
+            <p>✅ <strong>styles.css</strong> - стили сайта</p>
+            <p>✅ <strong>scripts.js</strong> - JavaScript код</p>
+            <p>❓ <strong>start.html</strong> - этот файл (помощник)</p>
+        </div>
+        
+        <h2>🎯 Вариант 1: Самый простой</h2>
+        <button class="btn" onclick="window.open('index.html', '_blank')">
+            🔥 Просто открыть сайт (могут быть ошибки)
+        </button>
+        <p class="warning">⚠️ Корзина может не работать при таком запуске</p>
+        
+        <h2>🎯 Вариант 2: Правильный (рекомендую)</h2>
+        <div class="steps">
+            <h3>📥 Шаг 1: Скачать и установить Python</h3>
+            <ul>
+                <li>Перейдите на <a href="https://www.python.org/downloads/" style="color:#ffcd3c" target="_blank">python.org</a></li>
+                <li>Скачайте Python (кнопка Download Python)</li>
+                <li>Установите (ОБЯЗАТЕЛЬНО поставьте галочку ✅ "Add Python to PATH")</li>
+                <li>Перезагрузите компьютер</li>
+            </ul>
+            
+            <h3>🚀 Шаг 2: Создать файл запуска</h3>
+            <p>Создайте файл <strong>start.py</strong> в вашей папке с этим кодом:</p>
+            <pre style="background:#000;padding:15px;border-radius:5px;overflow:auto;color:#ffcd3c">
+import http.server
+import socketserver
+import webbrowser
+import os
+import sys
+
+PORT = 8000
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
+print("🚀 Запускаем сервер...")
+print(f"📁 Папка: {os.getcwd()}")
+print(f"🌐 Адрес: http://localhost:{PORT}")
+
+Handler = http.server.SimpleHTTPRequestHandler
+with socketserver.TCPServer(("", PORT), Handler) as httpd:
+    print(f"✅ Сервер запущен! Открываю браузер...")
+    webbrowser.open(f'http://localhost:{PORT}')
+    print("🛑 Для остановки нажмите Ctrl+C")
+    try:
+        httpd.serve_forever()
+    except KeyboardInterrupt:
+        print("\n👋 Сервер остановлен")
+</pre>
+        </div>
+        
+        <h2>🎯 Вариант 3: Использовать VS Code</h2>
+        <div class="steps">
+            <ol>
+                <li>Откройте папку с сайтом в VS Code</li>
+                <li>Нажмите на расширения (иконка кубиков слева)</li>
+                <li>Найдите и установите <strong>Live Server</strong></li>
+                <li>Нажмите правой кнопкой на index.html</li>
+                <li>Выберите <strong>"Open with Live Server"</strong></li>
+            </ol>
+        </div>
+        
+        <h2>📞 Нужна помощь?</h2>
+        <p>Напишите мне, и я помогу настроить!</p>
+        
+        <button class="btn" onclick="window.open('index.html', '_blank')">
+            🛍️ Всё равно открыть магазин
+        </button>
+    </div>
+    
+    <script>
+        // Проверяем, открыт ли сайт через file:// или http://
+        if (window.location.protocol === 'file:') {
+            document.body.innerHTML += `
+                <div style="background: rgba(255, 0, 0, 0.2); padding: 20px; margin-top: 20px; border-radius: 10px;">
+                    <h3 style="color: #ff6b6b;">⚠️ Вы открыли сайт через файл!</h3>
+                    <p>Это может вызывать проблемы. Используйте один из вариантов выше.</p>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

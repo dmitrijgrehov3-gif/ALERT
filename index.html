@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALERT Fashion - Кастомная одежда</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Шапка -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>ALERT</h1>
+                <small class="tagline">Кастомная одежда ручной работы</small>
+            </div>
+
+            <nav class="nav">
+                <button class="menu-toggle" aria-label="Меню">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-list">
+                    <li><a href="#" class="nav-link active" data-category="all">Все товары</a></li>
+                    <li><a href="#" class="nav-link" data-category="mens">Мужская</a></li>
+                    <li><a href="#" class="nav-link" data-category="womens">Женская</a></li>
+                    <li><a href="#" class="nav-link" data-category="custom">Кастом</a></li>
+                </ul>
+                
+                <!-- Иконки управления -->
+                <div class="header-controls">
+                    <div class="cart-icon-container">
+                        <button class="cart-toggle" id="cartToggle" aria-label="Корзина">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Секретная кнопка админа -->
+                    <div class="admin-icon-container">
+                        <button class="admin-toggle" id="adminToggle" aria-label="Админ-панель" title="Админ-панель">
+                            <i class="fas fa-user-cog"></i>
+                            <span class="admin-notification-badge" id="adminNotificationBadge" style="display: none">0</span>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Основное содержимое -->
+    <main class="main">
+        <div class="container">
+            <!-- Герой-секция -->
+            <section class="hero">
+                <div class="hero-content">
+                    <h2>Идеальная одежда для выражения себя</h2>
+                    <p>Качественный пошив уникальной одежды ручной работы. Создаем индивидуальный стиль.</p>
+                    <a href="#custom-order" class="hero-btn">Заказать свой дизайн</a>
+                </div>
+            </section>
+
+            <!-- Каталог -->
+            <section class="catalog">
+                <h2 class="section-title">Каталог изделий</h2>
+                <div class="card-container" id="productsGrid">
+                    <!-- Товары загружаются через JS -->
+                </div>
+            </section>
+
+            <!-- Кастомные принты -->
+            <section class="custom-section" id="custom-order">
+                <div class="custom-container">
+                    <div class="custom-content">
+                        <h2><i class="fas fa-palette"></i> Заказать свой принт</h2>
+                        <p>Хотите уникальную вещь с вашим дизайном? Мы создадим эксклюзивную одежду по вашему эскизу!</p>
+                        
+                        <div class="custom-features">
+                            <div class="feature">
+                                <i class="fas fa-drafting-compass"></i>
+                                <h3>Индивидуальный дизайн</h3>
+                                <p>Любые рисунки, надписи, логотипы</p>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-tshirt"></i>
+                                <h3>Любая одежда</h3>
+                                <p>Футболки, худи, куртки, аксессуары</p>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-award"></i>
+                                <h3>Качественные материалы</h3>
+                                <p>Только проверенные производители</p>
+                            </div>
+                        </div>
+
+                        <!-- Форма заказа кастомного принта -->
+                        <form class="custom-order-form" id="customOrderForm">
+                            <h3><i class="fas fa-edit"></i> Форма заказа</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <input type="text" placeholder="Ваше имя" id="customName" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="tel" placeholder="Номер телефона" id="customPhone" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" placeholder="Город проживания" id="customCity" required>
+                            </div>
+                            <div class="form-group">
+                                <textarea placeholder="Опишите ваш дизайн (что хотите, размеры, цвета и т.д.)" 
+                                          id="customDescription" rows="4" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Выберите тип изделия:</label>
+                                <div class="product-type-select">
+                                    <select id="customProductType">
+                                        <option value="t-shirt">Футболка</option>
+                                        <option value="hoodie">Худи/Толстовка</option>
+                                        <option value="jacket">Куртка/Пиджак</option>
+                                        <option value="pants">Брюки/Штаны</option>
+                                        <option value="cap">Кепка/Шапка</option>
+                                        <option value="other">Другое</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="submit-custom-btn">
+                                <i class="fas fa-paper-plane"></i> Отправить заявку
+                            </button>
+                            <p class="form-note">Или свяжитесь с нами напрямую:</p>
+                            <div class="direct-contacts">
+                                <a href="tel:+79001234567" class="contact-link">
+                                    <i class="fas fa-phone"></i> +7 (900) 123-45-67
+                                </a>
+                                <a href="https://t.me/alert_fashion" class="contact-link" target="_blank">
+                                    <i class="fab fa-telegram"></i> Telegram
+                                </a>
+                                <a href="https://instagram.com/alert_fashion" class="contact-link" target="_blank">
+                                    <i class="fab fa-instagram"></i> Instagram
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="custom-image">
+                        <img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=600&h=800&fit=crop" alt="Кастомный дизайн">
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-store"></i> ALERT Fashion</h3>
+                    <p>Создаем уникальную одежду с 2020 года. Индивидуальный подход к каждому клиенту.</p>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-map-marker-alt"></i> Контакты</h3>
+                    <p><i class="fas fa-city"></i> г. Коркино, ул. Творческая, 15</p>
+                    <p><i class="fas fa-phone"></i> +7 (900) 123-45-67</p>
+                    <p><i class="fas fa-envelope"></i> order@alert-fashion.ru</p>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-share-alt"></i> Соцсети</h3>
+                    <div class="social-links">
+                        <a href="https://instagram.com/alert_fashion" target="_blank" class="social-link instagram">
+                            <i class="fab fa-instagram"></i> Instagram
+                        </a>
+                        <a href="https://t.me/alert_fashion" target="_blank" class="social-link telegram">
+                            <i class="fab fa-telegram"></i> Telegram
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <p class="copyright">© 2023 ALERT Fashion. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- Корзина -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> Ваша корзина</h3>
+            <button class="cart-close" id="cartClose">&times;</button>
+        </div>
+        
+        <div class="cart-body" id="cartBody">
+            <div class="cart-empty" id="cartEmpty">
+                <i class="fas fa-shopping-basket"></i>
+                <p>Корзина пуста</p>
+                <a href="#" class="continue-shopping">Продолжить покупки</a>
+            </div>
+        </div>
+        
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Итого:</span>
+                <span class="total-price" id="totalPrice">0 ₽</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">
+                <i class="fas fa-credit-card"></i> Оформить заказ
+            </button>
+            <button class="clear-cart-btn" id="clearCartBtn">
+                <i class="fas fa-trash-alt"></i> Очистить корзину
+            </button>
+        </div>
+    </div>
+
+    <!-- Модальное окно оформления заказа (ФОРМА ДЛЯ КЛИЕНТА) -->
+    <div class="modal-overlay" id="orderModalOverlay"></div>
+    <div class="modal" id="orderModal">
+        <div class="modal-header">
+            <h3><i class="fas fa-box"></i> Оформление заказа</h3>
+            <button class="modal-close" id="orderModalClose">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="orderForm">
+                <div class="form-group">
+                    <label for="orderName"><i class="fas fa-user"></i> Ваше имя *</label>
+                    <input type="text" id="orderName" placeholder="Иван Иванов" required>
+                </div>
+                <div class="form-group">
+                    <label for="orderPhone"><i class="fas fa-phone"></i> Номер телефона *</label>
+                    <input type="tel" id="orderPhone" placeholder="+7 (900) 123-45-67" required>
+                </div>
+                <div class="form-group">
+                    <label for="orderCity"><i class="fas fa-city"></i> Город доставки *</label>
+                    <input type="text" id="orderCity" placeholder="Москва" required>
+                </div>
+                <div class="form-group">
+                    <label for="orderAddress"><i class="fas fa-map-marker-alt"></i> Адрес доставки</label>
+                    <input type="text" id="orderAddress" placeholder="Улица, дом, квартира">
+                </div>
+                <div class="form-group">
+                    <label for="orderComment"><i class="fas fa-comment"></i> Комментарий к заказу</label>
+                    <textarea id="orderComment" placeholder="Особые пожелания, время доставки и т.д." rows="3"></textarea>
+                </div>
+                
+                <div class="order-summary">
+                    <h4><i class="fas fa-receipt"></i> Состав заказа:</h4>
+                    <div class="order-items" id="orderItems">
+                        <!-- Товары из корзины -->
+                    </div>
+                    <div class="order-total">
+                        <span>Общая сумма:</span>
+                        <span class="order-total-price" id="orderTotalPrice">0 ₽</span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="agreeTerms" required>
+                        <span>Я согласен на обработку персональных данных</span>
+                    </label>
+                </div>
+                
+                <button type="submit" class="submit-order-btn">
+                    <i class="fas fa-check-circle"></i> Подтвердить заказ
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно успешного заказа -->
+    <div class="modal-overlay" id="successModalOverlay"></div>
+    <div class="modal success-modal" id="successModal">
+        <div class="modal-header success-header">
+            <h3><i class="fas fa-check-circle"></i> Заказ принят!</h3>
+        </div>
+        <div class="modal-body success-body">
+            <div class="success-icon">
+                <i class="fas fa-box-open"></i>
+            </div>
+            <h4>Спасибо за ваш заказ!</h4>
+            <p>Ваш заказ №<span id="orderNumber">0001</span> успешно оформлен.</p>
+            <p>Наш менеджер свяжется с вами в течение 30 минут для подтверждения заказа.</p>
+            
+            <div class="order-details">
+                <div class="detail-item">
+                    <i class="fas fa-user"></i>
+                    <span>Имя:</span>
+                    <strong id="successName">Иван Иванов</strong>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-phone"></i>
+                    <span>Телефон:</span>
+                    <strong id="successPhone">+7 (900) 123-45-67</strong>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-city"></i>
+                    <span>Город:</span>
+                    <strong id="successCity">Москва</strong>
+                </div>
+            </div>
+            
+            <p class="success-note">Ожидайте звонка от нашего менеджера!</p>
+            
+            <button class="close-success-btn" id="closeSuccessBtn">
+                <i class="fas fa-home"></i> Вернуться на главную
+            </button>
+        </div>
+    </div>
+
+    <!-- Админ-панель с уведомлениями о заказах -->
+    <div class="admin-overlay" id="adminOverlay"></div>
+    <div class="admin-sidebar" id="adminSidebar">
+        <div class="admin-header">
+            <h3><i class="fas fa-user-cog"></i> Админ-панель</h3>
+            <button class="admin-close" id="adminClose">&times;</button>
+        </div>
+        
+        <div class="admin-body">
+            <!-- Новые заказы -->
+            <div class="admin-section">
+                <h4><i class="fas fa-bell"></i> Новые заказы 
+                    <span class="orders-count-badge" id="newOrdersCount">0</span>
+                </h4>
+                <div class="orders-list" id="newOrdersList">
+                    <!-- Новые заказы будут здесь -->
+                    <div class="empty-orders">
+                        <i class="fas fa-check-circle"></i>
+                        <p>Новых заказов нет</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Кастомные заказы -->
+            <div class="admin-section">
+                <h4><i class="fas fa-palette"></i> Кастомные заявки 
+                    <span class="orders-count-badge" id="customOrdersCount">0</span>
+                </h4>
+                <div class="orders-list" id="customOrdersList">
+                    <!-- Кастомные заказы будут здесь -->
+                    <div class="empty-orders">
+                        <i class="fas fa-check-circle"></i>
+                        <p>Новых заявок нет</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Управление товарами -->
+            <div class="admin-section">
+                <h4><i class="fas fa-plus-circle"></i> Добавить товар</h4>
+                <form id="addProductForm" class="admin-form">
+                    <div class="form-group">
+                        <input type="text" id="productName" placeholder="Название товара" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="number" id="productPrice" placeholder="Цена (руб)" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="productDescription" placeholder="Описание товара" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="productImage" placeholder="Ссылка на картинку" 
+                               value="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&h=400&fit=crop" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Категории:</label>
+                        <div class="category-checkboxes">
+                            <label><input type="checkbox" name="category" value="mens"> Мужская</label>
+                            <label><input type="checkbox" name="category" value="womens"> Женская</label>
+                            <label><input type="checkbox" name="category" value="custom"> Кастом</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="admin-btn primary">
+                        <i class="fas fa-save"></i> Добавить товар
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Список товаров -->
+            <div class="admin-section">
+                <h4><i class="fas fa-box"></i> Товары (<span id="productsCount">0</span>)</h4>
+                <div class="admin-products-list" id="adminProductsList">
+                    <!-- Список товаров -->
+                </div>
+            </div>
+            
+            <!-- Управление -->
+            <div class="admin-section">
+                <h4><i class="fas fa-cogs"></i> Управление</h4>
+                <div class="admin-actions">
+                    <button class="admin-btn secondary" id="clearAllNotifications">
+                        <i class="fas fa-bell-slash"></i> Очистить уведомления
+                    </button>
+                    <button class="admin-btn secondary" id="exportProductsBtn">
+                        <i class="fas fa-download"></i> Экспорт товаров
+                    </button>
+                    <button class="admin-btn danger" id="resetProductsBtn">
+                        <i class="fas fa-undo"></i> Сбросить товары
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
